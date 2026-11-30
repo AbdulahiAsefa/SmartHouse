@@ -4,13 +4,11 @@ html {
 
 main {
     padding: 100px 24px 40px;
-    /* pushes content below the navbar */
 }
 
-
-
+/* FIX: was "light dark", which made text white in dark mode on your white cards */
 :root {
-    color-scheme: light dark;
+    color-scheme: light;
 }
 
 body {
@@ -18,16 +16,14 @@ body {
     line-height: 1.6;
     margin: 24px;
     background: #f6f7f9;
+    color: #1f2937; /* FIX: explicit text color */
     scroll-padding-top: 100px;
-    /* keeps scroll positions correct */
 }
 
 h1 {
     color: #222;
     margin-top: 60px;
     scroll-margin-top: 100px;
-    /* adjust this to your nav height */
-
 }
 
 h2 {
@@ -37,13 +33,12 @@ h2 {
 
 section {
     background: #fff;
+    color: #1f2937; /* FIX: text color matches the white card */
     padding: 20px;
     margin: 0 0 18px;
     border-radius: 10px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
     scroll-margin-top: 60px;
-    /* adjust this to your nav height */
-
 }
 
 ul {
@@ -63,6 +58,10 @@ table {
     margin-top: 10px;
 }
 
+.table-wrap {
+    overflow-x: auto;
+}
+
 th,
 td {
     border-bottom: 1px solid #e5e7eb;
@@ -73,10 +72,22 @@ td {
 
 th {
     background: #fafafa;
+    color: #111;
 }
 
 tfoot td {
     font-weight: 700;
+}
+
+/* Green-header tables in the Environment section (were inline styles) */
+#environment th,
+#environment td {
+    border: 1px solid #ccc;
+}
+
+#environment thead th {
+    background: #2e7d32;
+    color: #fff;
 }
 
 pre {
@@ -85,13 +96,14 @@ pre {
     padding: 16px;
     border-radius: 8px;
     overflow-x: auto;
-    /* allows horizontal scrolling */
     overflow-y: auto;
-    /* allows vertical scrolling */
     max-height: 400px;
-    /* limits height before scrolling */
     font-family: "Courier New", monospace;
     font-size: 0.9rem;
+    position: relative;
+}
+
+.code-container {
     position: relative;
 }
 
@@ -99,6 +111,7 @@ pre {
     position: absolute;
     top: 8px;
     right: 8px;
+    z-index: 10;
     background: #2563eb;
     color: #fff;
     border: none;
@@ -110,6 +123,31 @@ pre {
 
 .copy-btn:hover {
     background: #1d4ed8;
+}
+
+/* Print button (was inline styles) */
+.print-button {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 10px 16px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    font-size: 0.9rem;
+    z-index: 2000;
+}
+
+.print-button:hover {
+    background: #1d4ed8;
+}
+
+/* Print-only hero image: hidden on screen */
+#print-hero {
+    display: none;
 }
 
 /* --- Fixed top navigation bar --- */
@@ -162,7 +200,6 @@ nav#menu a:hover {
 }
 
 /* --- References section --- */
-
 #references a {
     color: #1e40af;
     text-decoration: none;
@@ -172,7 +209,7 @@ nav#menu a:hover {
     text-decoration: underline;
 }
 
-/* Responsive: hide menu on small screens */
+/* Responsive: stack menu on small screens */
 @media (max-width: 768px) {
     nav#menu ul {
         display: block;
@@ -184,91 +221,80 @@ nav#menu a:hover {
     }
 }
 
-/* === Printer-Friendly Version === */
-/* ===== Printer-friendly overrides (paste at end of styles.css) ===== */
+/* ===== Printer-friendly overrides ===== */
 @media print {
-  /* hide interactive UI */
-  nav#menu,
-  .print-button,
-  .copy-btn {
-    display: none !important;
-  }
-
-  /* general page cleanup */
-  body {
-    background: #ffffff !important;
-    margin: 12mm !important; /* use printer-friendly margin */
-    color: #000 !important;
-  }
-
-  section {
-    box-shadow: none !important;
-    background: #fff !important;
-    padding: 0 0 12px !important;
-    margin: 0 0 12px !important;
-    border-radius: 0 !important;
-  }
-
-  /* make code blocks expand and paginate (no inner scrollbars) */
-  pre, pre > code, code.language-cpp, pre.line-numbers {
-    max-height: none !important;        /* remove fixed height */
-    overflow: visible !important;       /* allow it to flow onto pages */
-    white-space: pre-wrap !important;   /* wrap long lines so they don't overflow paper */
-    word-break: break-word !important;  /* safer breaking for long tokens */
-    background: #fff !important;        /* light background for printing */
-    color: #000 !important;
-    border: none !important;
-    -webkit-print-color-adjust: exact;   /* ensure colors (if any) print as specified */
-    page-break-inside: auto !important; /* allow splitting across pages when necessary */
-    break-inside: auto !important;
-  }
-
-  /* reduce padding so large code blocks don't push content off the page */
-  pre {
-    padding: 8px !important;
-    font-size: 10.5pt !important; /* slightly larger for PDFs if you prefer */
-  }
-
-  /* keep table layout printer-friendly */
-  table {
-    page-break-inside: auto;
-  }
-  tr {
-    page-break-inside: avoid;
-    page-break-after: auto;
-  }
-
-  /* images should scale to page width */
-  img {
-    max-width: 100% !important;
-    height: auto !important;
-    page-break-inside: avoid;
-  }
-
-  section {
-    page-break-before: always !important;
-    break-before: page !important;
-}
-section:first-of-type {
-    page-break-before: auto !important;
-    break-before: auto !important;
-}
-
-#print-hero {
-      display: block !important;
-      margin-bottom: 12mm;
-      text-align: center;
-  }
-
-  #print-hero img {
-      max-width: 100%;
-      height: auto;
-      margin-top: 5mm;
-  }
-  nav#menu,
-    nav#menu * {
+    nav#menu,
+    nav#menu *,
+    .print-button,
+    .copy-btn {
         display: none !important;
         visibility: hidden !important;
     }
 
+    body {
+        background: #ffffff !important;
+        margin: 12mm !important;
+        color: #000 !important;
+    }
+
+    section {
+        box-shadow: none !important;
+        background: #fff !important;
+        color: #000 !important;
+        padding: 0 0 12px !important;
+        margin: 0 0 12px !important;
+        border-radius: 0 !important;
+        page-break-before: always !important;
+        break-before: page !important;
+    }
+
+    section:first-of-type {
+        page-break-before: auto !important;
+        break-before: auto !important;
+    }
+
+    pre, pre > code, code.language-cpp {
+        max-height: none !important;
+        overflow: visible !important;
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        background: #fff !important;
+        color: #000 !important;
+        border: none !important;
+        -webkit-print-color-adjust: exact;
+        page-break-inside: auto !important;
+        break-inside: auto !important;
+    }
+
+    pre {
+        padding: 8px !important;
+        font-size: 10.5pt !important;
+    }
+
+    table {
+        page-break-inside: auto;
+    }
+
+    tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+
+    img {
+        max-width: 100% !important;
+        height: auto !important;
+        page-break-inside: avoid;
+    }
+
+    #print-hero {
+        display: block !important;
+        margin-bottom: 12mm;
+        text-align: center;
+    }
+
+    #print-hero img {
+        max-width: 100%;
+        height: auto;
+        margin-top: 5mm;
+    }
 }
