@@ -269,76 +269,110 @@
       <pre class="line-numbers">
  
   <code id="arduinoCode" class="language-cpp">
-// Collision Warning System with Distance Sensor (HC-SR04)
-// Author: Ana Rodrigues
-// Oct 2, 2025
-// Object is farther than 50cm: Green LED lights up
-// Object is closer than 50 cm, but more than 10cm away: Yellow LED lights, buzzer plays 300Hz tone
-// Object is closer than 10cm: Red LED lights up, buzzer plays 500Hz tone
+// Smart House - Arduino Uno
+// Hallway LED : on while an object is within HALL_DISTANCE_CM (ultrasonic)
+// Porch LED   : on for 10 s after the PIR sees motion
+// Fan (motor) : on at/above FAN_ON_C, off below FAN_OFF_C (TMP36 on A0)
 
-//LED pins
-const int greenLED = 2;
-const int yellowLED = 3;
-const int redLED = 4;
+// ----- Pin numbers -----
+const int trigPin  = 13;     // Ultrasonic sensor: sends the pulse
+const int echoPin  = 12;     // Ultrasonic sensor: receives the pulse
+const int hallLed  = 8;      // LED for the distance sensor
+const int porchLed = 7;      // LED for the motion sensor
+const int pirPin   = 2;      // Motion sensor (PIR)
+const int fanPin   = 5;      // Fan motor (drive through a transistor, not directly)
+const int tempPin  = A0;     // Temperature sensor (TMP36)
 
-// Ultrasonic sensor pins
-const int trigPin = 9;
-const int echoPin = 10;
+// ----- Settings (change these to tune/test) -----
+const float HALL_DISTANCE_CM = 200.0;        // hallway LED turns on inside this distance
+const unsigned long PORCH_HOLD_MS = 10000;   // porch light stays on this long after motion
+const float FAN_ON_C  = 28.0;                // fan on at or above this temperature
+const float FAN_OFF_C = 27.0;                // fan off below this temperature
 
-// Passive buzzer pin
-const int buzzer = 11;
+// ----- State -----
+unsigned long motionTime = 0;   // when motion was last seen
+bool porchOn = false;
+bool fanOn = false;
+
+// Average several readings: a single TMP36 reading on an Uno is noisy
+float readTempC() {
+  analogRead(tempPin);          // throw away first reading after switching channels
+  delay(2);
+  long total = 0;
+  for (int i = 0; i < 10; i++) {
+    total += analogRead(tempPin);
+    delay(2);
+  }
+  float avg = total / 10.0;
+  float voltage = avg * 5.0 / 1024.0;
+  return (voltage - 0.5) * 100.0;   // TMP36: 500 mV offset, 10 mV per degree C
+}
 
 void setup() {
-  pinMode(greenLED, OUTPUT);
-  pinMode(yellowLED, OUTPUT);
-  pinMode(redLED, OUTPUT);
   pinMode(trigPin, OUTPUT);
   pinMode(echoPin, INPUT);
+  pinMode(hallLed, OUTPUT);
+  pinMode(porchLed, OUTPUT);
+  pinMode(pirPin, INPUT);
+  pinMode(fanPin, OUTPUT);
   Serial.begin(9600);
 }
 
 void loop() {
-  // Measure distance
+  // ----- 1. Measure distance -----
   digitalWrite(trigPin, LOW);
   delayMicroseconds(2);
   digitalWrite(trigPin, HIGH);
   delayMicroseconds(10);
   digitalWrite(trigPin, LOW);
 
-  long duration = pulseIn(echoPin, HIGH);
-  long distance = duration * 0.034 / 2;
+  long duration = pulseIn(echoPin, HIGH, 30000);  // give up after 30 ms
+  float distance = duration * 0.034 / 2.0;        // convert to centimeters
+  bool echoOk = (duration > 0);                   // 0 means nothing detected
 
+  // ----- 2. Hallway LED -----
+  if (echoOk && distance <= HALL_DISTANCE_CM) {
+    digitalWrite(hallLed, HIGH);
+  } else {
+    digitalWrite(hallLed, LOW);
+  }
+
+  // ----- 3. Porch LED: stays on after motion -----
+  int motion = digitalRead(pirPin);
+
+  if (motion == HIGH) {
+    porchOn = true;
+    motionTime = millis();
+  }
+  if (porchOn && (millis() - motionTime >= PORCH_HOLD_MS)) {
+    porchOn = false;
+  }
+  digitalWrite(porchLed, porchOn ? HIGH : LOW);
+
+  // ----- 4. Temperature and fan (with 1 degree of hysteresis) -----
+  float tempC = readTempC();
+
+  if (tempC >= FAN_ON_C) {
+    fanOn = true;
+  } else if (tempC < FAN_OFF_C) {
+    fanOn = false;
+  }
+  digitalWrite(fanPin, fanOn ? HIGH : LOW);
+
+  // ----- 5. Print values to Serial Monitor -----
   Serial.print("Distance: ");
-  Serial.print(distance);
-  Serial.println(" cm");
-  
-  //Error in measurement:
-  if (distance <= 0)
-    return;
-
-  //Too close:
-  if (distance <= 10) {
-    digitalWrite(greenLED, LOW);
-    digitalWrite(yellowLED, LOW);
-    digitalWrite(redLED, HIGH);
-    tone(buzzer, 500); // Play 500Hz tone
-    return;
+  if (echoOk) {
+    Serial.print(distance);
+    Serial.print(" cm");
+  } else {
+    Serial.print("no echo");
   }
-
-  //Midrange:
-  if (distance <= 30) {
-    digitalWrite(greenLED, LOW);
-    digitalWrite(yellowLED, HIGH);
-    digitalWrite(redLED, LOW);
-    tone(buzzer, 300); // Play 300Hz tone
-    return;
-  }
-
-  //Normal status:
-  digitalWrite(greenLED, HIGH);
-  digitalWrite(yellowLED, LOW);
-  digitalWrite(redLED, LOW);
-  noTone(buzzer); // stop buzzer
+  Serial.print(" | Motion: ");
+  Serial.print(motion);
+  Serial.print(" | Temp: ");
+  Serial.print(tempC);
+  Serial.print(" C | Fan: ");
+  Serial.println(fanOn ? "ON" : "OFF");
 
   delay(100);
 }
