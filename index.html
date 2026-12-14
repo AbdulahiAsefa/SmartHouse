@@ -36,6 +36,7 @@
       <li><a href="#information">Project Information</a></li>
       <li><a href="#introduction">Introduction</a></li>
       <li><a href="#circuit-diagram">Circuit</a></li>
+      <li><a href="#comparative-analysis">Comparative Analysis</a></li>
       <li><a href="#environment">Environment</a></li>
       <li><a href="#bom">BoM</a></li>
       <li><a href="#prototype">Prototype</a></li>
@@ -81,57 +82,58 @@
 
 
 
-<section id="environment">
-  <h2>Comparative Analysis of Technologies & Sustainability</h2>
+<section id="comparative-analysis">
+  <h2>Comparative Analysis of Technologies &amp; Sustainability</h2>
 
   <p>
-    Our project is a Smart Home Automation System that automatically
-    controls lights and a fan. The lights turn on when the sensors
-    detect the required conditions, and the fan turns on when the
-    temperature gets too high. We compared an Arduino-based
-    automatic system with a traditional manual system.
+    Our smart home turns on the lights when someone moves in a dark room.
+    It also turns on a fan when the room gets too warm. We compared two
+    ways to do this. The first uses an Arduino to control both the lights
+    and the fan. The second uses a motion-sensing light and a separate
+    thermostat to control the fan.
   </p>
 
   <h3>Technology Comparison Table</h3>
 
   <table style="width:100%; border-collapse:collapse; text-align:left;">
     <thead>
-      <tr style="background-color:#2e7d32; color:white;">
-        <th style="border:1px solid #ccc; padding:12px;">Comparison</th>
-        <th style="border:1px solid #ccc; padding:12px;">Option 1: Arduino Smart Home System</th>
-        <th style="border:1px solid #ccc; padding:12px;">Option 2: Traditional Manual System</th>
+      <tr>
+        <th scope="col" style="background-color:#2e7d32; color:white; border:1px solid #ccc; padding:12px;">Comparison</th>
+        <th scope="col" style="background-color:#2e7d32; color:white; border:1px solid #ccc; padding:12px;">Option 1: Arduino Smart Home System</th>
+        <th scope="col" style="background-color:#2e7d32; color:white; border:1px solid #ccc; padding:12px;">Option 2: Motion-Sensing Light and Thermostat-Controlled Fan</th>
       </tr>
     </thead>
+
     <tbody>
       <tr>
         <td style="border:1px solid #ccc; padding:10px;">How It Works</td>
-        <td style="border:1px solid #ccc; padding:10px;">Uses sensors and Arduino to automatically control lights and a fan based on light levels, movement, and temperature.</td>
-        <td style="border:1px solid #ccc; padding:10px;">People manually turn lights and fans on or off using switches.</td>
+        <td style="border:1px solid #ccc; padding:10px;">The Arduino checks the light and motion sensors before turning on the lights. It reads the temperature sensor to decide when to run the fan.</td>
+        <td style="border:1px solid #ccc; padding:10px;">A motion-sensing light with a daylight setting turns on when someone moves in the dark. A separate thermostat starts the fan when the room gets too warm.</td>
       </tr>
       <tr>
         <td style="border:1px solid #ccc; padding:10px;">Advantages</td>
-        <td style="border:1px solid #ccc; padding:10px;">Saves electricity, works automatically, and makes the home more comfortable.</td>
-        <td style="border:1px solid #ccc; padding:10px;">Simple to install, cheaper to set up, and easy to use.</td>
+        <td style="border:1px solid #ccc; padding:10px;">We can change how long the lights stay on and the temperature at which the fan starts in one program.</td>
+        <td style="border:1px solid #ccc; padding:10px;">No coding is needed. If the light sensor stops working, the thermostat can still control the fan.</td>
       </tr>
       <tr>
         <td style="border:1px solid #ccc; padding:10px;">Disadvantages</td>
-        <td style="border:1px solid #ccc; padding:10px;">Needs programming, sensors, and more wiring. Sensor errors may affect the system.</td>
-        <td style="border:1px solid #ccc; padding:10px;">People may forget to turn off lights or fans, which wastes electricity.</td>
+        <td style="border:1px solid #ccc; padding:10px;">We have to wire each sensor and test the code. If the Arduino loses power, both controls stop working.</td>
+        <td style="border:1px solid #ccc; padding:10px;">We have to adjust each device separately. The light may only offer a few choices for how long it stays on.</td>
       </tr>
       <tr>
         <td style="border:1px solid #ccc; padding:10px;">Sustainability</td>
-        <td style="border:1px solid #ccc; padding:10px;">Can reduce wasted electricity by turning lights and fans on only when needed. Components can be reused.</td>
-        <td style="border:1px solid #ccc; padding:10px;">Uses fewer electronic parts but may waste more electricity if devices are left running.</td>
+        <td style="border:1px solid #ccc; padding:10px;">Turning the lights off after the room is empty can save electricity. The Arduino still uses some power to check the sensors. We can reuse the board and sensors in another project.</td>
+        <td style="border:1px solid #ccc; padding:10px;">The daylight setting keeps the light off when the room is already bright. The thermostat stops the fan when the temperature drops. If one control breaks, we can replace just that part.</td>
       </tr>
       <tr>
         <td style="border:1px solid #ccc; padding:10px;">Cost</td>
-        <td style="border:1px solid #ccc; padding:10px;">Higher starting cost because of the Arduino and sensors.</td>
-        <td style="border:1px solid #ccc; padding:10px;">Lower starting cost because it uses basic switches.</td>
+        <td style="border:1px solid #ccc; padding:10px;">The main costs are the Arduino, sensors, and wiring. We can lower the cost by using parts we already have in our kit.</td>
+        <td style="border:1px solid #ccc; padding:10px;">This option requires a motion-sensing light and a fan thermostat. The total cost depends on the models we choose.</td>
       </tr>
       <tr>
         <td style="border:1px solid #ccc; padding:10px;">Best Use</td>
-        <td style="border:1px solid #ccc; padding:10px;">Homes that need automatic lighting and temperature control.</td>
-        <td style="border:1px solid #ccc; padding:10px;">Homes that only need simple manual controls.</td>
+        <td style="border:1px solid #ccc; padding:10px;">A model home where we want to test sensor readings and change how the system responds.</td>
+        <td style="border:1px solid #ccc; padding:10px;">A room where someone wants automatic lighting and fan control without writing code.</td>
       </tr>
     </tbody>
   </table>
@@ -140,31 +142,31 @@
 
   <table style="width:100%; border-collapse:collapse; text-align:left;">
     <thead>
-      <tr style="background-color:#2e7d32; color:white;">
-        <th style="border:1px solid #ccc; padding:12px;">Design Problem</th>
-        <th style="border:1px solid #ccc; padding:12px;">Possible Solution or Preventive Measure</th>
+      <tr>
+        <th scope="col" style="background-color:#2e7d32; color:white; border:1px solid #ccc; padding:12px;">Design Problem</th>
+        <th scope="col" style="background-color:#2e7d32; color:white; border:1px solid #ccc; padding:12px;">Possible Solution or Preventive Measure</th>
       </tr>
     </thead>
+
     <tbody>
       <tr>
-        <td style="border:1px solid #ccc; padding:10px;">1. Lights Turning On or Off Incorrectly</td>
-        <td style="border:1px solid #ccc; padding:10px;">The light or motion sensor might give incorrect readings. We can adjust the sensor position and set proper values in the Arduino code to prevent unnecessary switching.</td>
+        <td style="border:1px solid #ccc; padding:10px;">1. The lights turn off right after they turn on.</td>
+        <td style="border:1px solid #ccc; padding:10px;">If an LED shines directly on the light sensor, the Arduino may read the room as bright and turn the LED off. We can move the sensor away from the LED and test it in a dark room to make sure the light stays on while someone is moving.</td>
       </tr>
       <tr>
-        <td style="border:1px solid #ccc; padding:10px;">2. Fan Not Responding to Temperature Changes</td>
-        <td style="border:1px solid #ccc; padding:10px;">The temperature sensor might give incorrect readings, or the fan might not turn on at the correct temperature. We can test the sensor, check the wiring, and set a suitable temperature limit in the Arduino code.</td>
+        <td style="border:1px solid #ccc; padding:10px;">2. The fan keeps starting and stopping.</td>
+        <td style="border:1px solid #ccc; padding:10px;">If the temperature stays close to the switch-on point, a small change in the reading can make the fan switch repeatedly. We can use two temperatures in the code. For example, the fan can start at 28&deg;C and stay on until the temperature drops to 26&deg;C.</td>
       </tr>
     </tbody>
   </table>
 
   <h3>Conclusion</h3>
+
   <p>
-    For our project, the Arduino Smart Home System is the better
-    choice because it can control the lights and fan automatically.
-    It helps save electricity by turning devices on only when needed.
-    Even though it costs more to build, it is more convenient and
-    can reduce energy waste. The Arduino and sensors can also be
-    reused in future projects.
+    We chose the Arduino for our model because we can adjust both controls
+    as we test them. For example, if the lights turn off too soon, we can
+    change the delay in the code. We can also reuse the board and sensors
+    when we finish the project.
   </p>
 </section>
 
@@ -200,23 +202,23 @@
         <tr>
           <td>Ultra Sonic Distance Sensor</td>
           <td>1</td>
-          <td>$5.09</td>
-          <td>$5.09</td>
-          <td><a href="https://www.sparkfun.com/passive-buzzer-module.html">SparkFun</a></td>
+          <td>$6.95</td>
+          <td>$6.95</td>
+          <td><a href="https://www.sparkfun.com/ultrasonic-distance-sensor-3-3v-hc-sr04.html">SparkFun</a></td>
         </tr>
         <tr>
           <td>LEDs (Red, Red)</td>
           <td>2</td>
-          <td>$0.20</td>
-          <td>$0.40</td>
-          <td>Adafruit</td>
+          <td>$0.50</td>
+          <td>$1.00</td>
+          <td><a href="https://www.sparkfun.com/led-basic-green-5mm.html">SparkFun</a></td>
         </tr>
         <tr>
           <td>1K Ω Resistors</td>
           <td>2</td>
           <td>$0.16</td>
           <td>$0.32</td>
-          <td>Adafruit</td>
+          <td><a href="https://www.digikey.com/en/products/detail/stackpole-electronics-inc/CF14JT1K00/1741314?s=N4IgjCBcoEwAwA4CsVQGMoDMCGAbAzgKYA0IAbgHZQAuATgK4kgD2UA2uAAQDWA8gBYBbfCAC6pAA7UoIAKoUAltV6YAsoWz56tQiAC%2BBoA">Digi-Key</a></td>
         </tr>
         <tr>
           <td>Breadboard</td>
@@ -230,7 +232,7 @@
           <td>1 set</td>
           <td>$4.99</td>
           <td>$4.99</td>
-          <td><a href="https://www.canadarobotix.com/products/2327?srsltid=AYCX9vKmgr1CVsf9W2IzqFtneguoCTB2QE4vsGa17RMPGA_xnhjjl8o9">Canadarobotix</a>
+          <td><a href="https://www.amazon.ca/Geekstory-HC-SR501-Pyroelectric-Infrared-Modules/dp/B07X31RVJY/ref=sr_1_5?sr=8-5">Amazon</a>
           </td>
         </tr>
          <tr>
@@ -244,7 +246,7 @@
       <tfoot>
         <tr>
           <td colspan="3">Estimated Total</td>
-          <td>$41.64</td>
+          <td>$57.42</td>
           <td>—</td>
         </tr>
       </tfoot>
@@ -254,7 +256,7 @@
   <section id="prototype">
     <h2>Prototype</h2>
     <p>The following image shows the assembled prototype on a breadboard.</p>
-    <img  id="prototypeImage" src="prototype.jpeg" alt="Smart Home prototype">
+    <img  id="prototypeImage" src="prototype 111.jpeg" alt="Collision warning system prototype">
   </section>
 
   <section id="code">
@@ -269,43 +271,98 @@
       <pre class="line-numbers">
  
   <code id="arduinoCode" class="language-cpp">
-// Smart House - Arduino Uno
-// Hallway LED : on while an object is within HALL_DISTANCE_CM (ultrasonic)
-// Porch LED   : on for 10 s after the PIR sees motion
-// Fan (motor) : on at/above FAN_ON_C, off below FAN_OFF_C (TMP36 on A0)
+// Smart House - Arduino Uno, DHT11 temperature + humidity sensor
+// Hallway LED : on while an object is within 5 cm (ultrasonic, median-filtered, with hysteresis)
+// Porch LED   : on for 5 s after the PIR senses motion (independent of the distance sensor)
+// Fan (motor) : on at/above FAN_ON_C, off below FAN_OFF_C (DHT11)
+//
+// Library needed (Sketch > Include Library > Manage Libraries):
+//   "DHT sensor library" by Adafruit  (also install "Adafruit Unified Sensor" if asked)
+
+#include <DHT.h>
 
 // ----- Pin numbers -----
 const int trigPin  = 13;     // Ultrasonic sensor: sends the pulse
 const int echoPin  = 12;     // Ultrasonic sensor: receives the pulse
 const int hallLed  = 8;      // LED for the distance sensor
 const int porchLed = 7;      // LED for the motion sensor
-const int pirPin   = 2;      // Motion sensor (PIR)
-const int fanPin   = 5;      // Fan motor (drive through a transistor, not directly)
-const int tempPin  = A0;     // Temperature sensor (TMP36)
+const int pirPin   = 2;      // Motion sensor (PIR) OUT pin
+const int fanPin   = 5;      // Fan control (use a transistor/relay for the motor, not the motor directly)
+const int dhtPin   = A0;     // DHT11 OUT pin: keep as A0 if the wire is on A0, or change to 4 if it is on pin 4
+
+#define DHTTYPE DHT11        // if your sensor is a DHT22 or DHT21, change this
+DHT dht(dhtPin, DHTTYPE);
 
 // ----- Settings (change these to tune/test) -----
-const float HALL_DISTANCE_CM = 200.0;        // hallway LED turns on inside this distance
-const unsigned long PORCH_HOLD_MS = 10000;   // porch light stays on this long after motion
+// Distance (HC-SR04 is only reliable from about 2 cm to 400 cm)
+const float HALL_ON_CM  = 15.0;    // hallway LED turns ON at or below this distance
+const float HALL_OFF_CM = 17.0;    // ...and turns OFF only above this (stops flickering at the edge)
+
+// Motion
+// A PIR sensor can't measure distance, so "motion within 5 cm" is done with the ultrasonic sensor:
+//   true  = porch LED lights when something MOVES within PORCH_NEAR_CM (PIR is not used)
+//   false = porch LED lights when the PIR sees motion anywhere in its view (PIR works on its own)
+const bool  PORCH_USES_ULTRASONIC_MOTION = false;
+const float PORCH_NEAR_CM = 5.0;      // motion only counts inside this distance
+// PIR only: true = the 5 s timer starts when the PIR output goes from 0 to 1, so the LED turns off
+// 5 s later even if the PIR keeps its output high. false = LED stays on while the PIR output is high.
+const bool  PORCH_EDGE_TRIGGER = true;
+const float MOTION_DELTA_CM = 1.5;    // distance must change by this much between readings to count as movement
+const unsigned long PORCH_HOLD_MS = 5000;    // porch light stays on this long after motion (5 seconds)
+const unsigned long PIR_WARMUP_MS = 30000;   // PIR gives false triggers while it warms up (set 0 to skip when testing)
+
+// Fan (normal values)
 const float FAN_ON_C  = 28.0;                // fan on at or above this temperature
 const float FAN_OFF_C = 27.0;                // fan off below this temperature
+const unsigned long DHT_INTERVAL_MS = 2000;  // DHT11 can only be read about once per second
 
 // ----- State -----
-unsigned long motionTime = 0;   // when motion was last seen
+unsigned long motionTime = 0;     // when motion was last seen
 bool porchOn = false;
+bool hallOn = false;
 bool fanOn = false;
+int lastMotion = 0;                // previous PIR reading (for edge detection)
+float prevDistance = -1;          // previous distance reading (-1 = none)
 
-// Average several readings: a single TMP36 reading on an Uno is noisy
-float readTempC() {
-  analogRead(tempPin);          // throw away first reading after switching channels
-  delay(2);
-  long total = 0;
-  for (int i = 0; i < 10; i++) {
-    total += analogRead(tempPin);
-    delay(2);
+unsigned long lastDhtRead = 0;
+float tempC = NAN;                // last good temperature
+float humidity = NAN;             // last good humidity
+
+// Take 3 readings and return the middle one, so a single bad echo is ignored.
+// Returns -1 if there is no usable echo.
+float measureCm() {
+  float s[3];
+  int n = 0;
+
+  for (int i = 0; i < 3; i++) {
+    digitalWrite(trigPin, LOW);
+    delayMicroseconds(2);
+    digitalWrite(trigPin, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(trigPin, LOW);
+
+    long duration = pulseIn(echoPin, HIGH, 30000);   // give up after 30 ms
+    if (duration > 0) {
+      s[n++] = duration * 0.0343 / 2.0;              // microseconds -> centimeters
+    }
+    delay(15);                                       // let echoes die out between pings
   }
-  float avg = total / 10.0;
-  float voltage = avg * 5.0 / 1024.0;
-  return (voltage - 0.5) * 100.0;   // TMP36: 500 mV offset, 10 mV per degree C
+
+  if (n < 2) return -1;                              // need at least 2 good readings
+
+  // sort the readings (tiny insertion sort)
+  for (int i = 1; i < n; i++) {
+    float key = s[i];
+    int j = i - 1;
+    while (j >= 0 && s[j] > key) {
+      s[j + 1] = s[j];
+      j--;
+    }
+    s[j + 1] = key;
+  }
+
+  if (n == 2) return (s[0] + s[1]) / 2.0;
+  return s[1];                                       // median of 3
 }
 
 void setup() {
@@ -315,32 +372,41 @@ void setup() {
   pinMode(porchLed, OUTPUT);
   pinMode(pirPin, INPUT);
   pinMode(fanPin, OUTPUT);
+  digitalWrite(fanPin, LOW);        // fan starts OFF
   Serial.begin(9600);
+  dht.begin();
 }
 
 void loop() {
   // ----- 1. Measure distance -----
-  digitalWrite(trigPin, LOW);
-  delayMicroseconds(2);
-  digitalWrite(trigPin, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(trigPin, LOW);
+  float distance = measureCm();
+  bool echoOk = (distance > 0);
 
-  long duration = pulseIn(echoPin, HIGH, 30000);  // give up after 30 ms
-  float distance = duration * 0.034 / 2.0;        // convert to centimeters
-  bool echoOk = (duration > 0);                   // 0 means nothing detected
-
-  // ----- 2. Hallway LED -----
-  if (echoOk && distance <= HALL_DISTANCE_CM) {
-    digitalWrite(hallLed, HIGH);
-  } else {
-    digitalWrite(hallLed, LOW);
+  // ----- 2. Hallway LED (on at <= 5 cm, off above 7 cm) -----
+  if (echoOk && distance <= HALL_ON_CM) {
+    hallOn = true;
+  } else if (!echoOk || distance > HALL_OFF_CM) {
+    hallOn = false;
   }
+  digitalWrite(hallLed, hallOn ? HIGH : LOW);
 
   // ----- 3. Porch LED: stays on after motion -----
-  int motion = digitalRead(pirPin);
+  bool pirWarm = (millis() >= PIR_WARMUP_MS);
+  int motion = pirWarm ? digitalRead(pirPin) : 0;     // ignore PIR while warming up
 
-  if (motion == HIGH) {
+  // Ultrasonic motion: something arrives within PORCH_NEAR_CM, or moves while inside it
+  bool nearNow  = echoOk && (distance <= PORCH_NEAR_CM);
+  bool nearPrev = (prevDistance > 0) && (prevDistance <= PORCH_NEAR_CM);
+  bool movedNear = nearNow && (!nearPrev || fabs(distance - prevDistance) >= MOTION_DELTA_CM);
+  prevDistance = echoOk ? distance : -1;
+
+  bool pirEdge = (motion == HIGH) && (lastMotion == LOW);   // PIR just went from 0 to 1
+  lastMotion = motion;
+
+  bool pirTrigger = PORCH_EDGE_TRIGGER ? pirEdge : (motion == HIGH);
+  bool motionCounts = PORCH_USES_ULTRASONIC_MOTION ? movedNear : pirTrigger;
+
+  if (motionCounts) {
     porchOn = true;
     motionTime = millis();
   }
@@ -349,32 +415,56 @@ void loop() {
   }
   digitalWrite(porchLed, porchOn ? HIGH : LOW);
 
-  // ----- 4. Temperature and fan (with 1 degree of hysteresis) -----
-  float tempC = readTempC();
+  // ----- 4. Temperature, humidity and fan -----
+  // Only talk to the DHT every 2 seconds; keep the last good values in between
+  if (millis() - lastDhtRead >= DHT_INTERVAL_MS) {
+    lastDhtRead = millis();
+    float h = dht.readHumidity();
+    float t = dht.readTemperature();      // Celsius
+    if (isnan(h) || isnan(t)) {
+      Serial.println("DHT read failed - check wiring");
+    } else {
+      humidity = h;
+      tempC = t;
+    }
+  }
 
-  if (tempC >= FAN_ON_C) {
-    fanOn = true;
-  } else if (tempC < FAN_OFF_C) {
-    fanOn = false;
+  // Fan only changes when we have a valid temperature (1 degree of hysteresis)
+  if (!isnan(tempC)) {
+    if (tempC >= FAN_ON_C) {
+      fanOn = true;
+    } else if (tempC < FAN_OFF_C) {
+      fanOn = false;
+    }
   }
   digitalWrite(fanPin, fanOn ? HIGH : LOW);
 
   // ----- 5. Print values to Serial Monitor -----
   Serial.print("Distance: ");
   if (echoOk) {
-    Serial.print(distance);
+    Serial.print(distance, 1);
     Serial.print(" cm");
   } else {
     Serial.print("no echo");
   }
+  Serial.print(" | Hall: ");
+  Serial.print(hallOn ? "ON" : "OFF");
   Serial.print(" | Motion: ");
-  Serial.print(motion);
+  if (!pirWarm) {
+    Serial.print("warming up");
+  } else {
+    Serial.print(motion);
+  }
+  Serial.print(" | Porch: ");
+  Serial.print(porchOn ? "ON" : "OFF");
   Serial.print(" | Temp: ");
   Serial.print(tempC);
-  Serial.print(" C | Fan: ");
+  Serial.print(" C | Humidity: ");
+  Serial.print(humidity);
+  Serial.print(" % | Fan: ");
   Serial.println(fanOn ? "ON" : "OFF");
 
-  delay(100);
+  delay(50);
 }
     </code>
   </pre>
